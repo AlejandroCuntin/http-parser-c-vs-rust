@@ -88,5 +88,39 @@ EDGE_CASES = {
         b"\r\n"
     ),
 
-    
+    # Byte nulo en mitad del valor de una cabecera.
+    "05_null_byte_in_header.http": (
+        b"GET /HTTP/1.1\r\n"
+        b"Host: evil.com\x00.good.com\r\n"
+        b"\r\n"
+    ),
+
+    #Doble espacio entre método y ruta (nuestro SPEC exige exactamente 1 espacio).
+    "06_double_space.http": (
+        b"GET  / HTTP/1.1\r\n"
+        b"Host: example.com\r\n"
+        b"\r\n"
+    ),
+
+    #Falta la versión HTTP en la primera línea.
+    "07_missing_version.http": (
+        b"GET /api/users\r\n"
+        b"Host: example.com\r\n"
+        b"\r\n"
+    ),
+
+    # Línea de cabecera sin ":" separador.
+
+    "08_header_without_colon.http": (
+        b"GET / HTTP/1.1\r\n"
+        b"InvalidHeaderLine\r\n"
+        b"\r\n"
+    ),
+
+    # Cabera con nombre vacío antes de ":"
+    "09_empty_header_name.http": (
+        b"GET / HTTP/1.1\r\n"
+        b": valor_sin_nombre\r\n"
+        b"\r\n"
+    ),
 }
