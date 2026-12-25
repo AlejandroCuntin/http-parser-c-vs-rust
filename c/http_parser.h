@@ -21,7 +21,7 @@ Solo necesita saber qué estructuras hay y qué funciones puede llamar. La imple
 #define HTTP_ERR_INVALID_ARG -1
 #define HTTP_ERR_INCOMPLETE -2
 #define HTTP_ERR_BAD_REQUEST -3
-#define HTTTP_ERR_TOO_LARGE -4
+#define HTTP_ERR_TOO_LARGE -4
 #define HTTP_ERR_NOMEM -5
 
 
