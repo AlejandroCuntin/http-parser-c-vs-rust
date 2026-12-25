@@ -1,0 +1,3 @@
+GET /api/users
+Host: example.com
+

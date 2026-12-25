@@ -1,0 +1,4 @@
+GET /index.html HTTP/1.0
+X-Custom: valor con espacios  
+Empty-Val:
+

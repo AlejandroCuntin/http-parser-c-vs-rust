@@ -29,7 +29,7 @@ VALID_CASES = {
         b"GET /api/v1/users?active=true HTTP/1.1\r\n"
         b"Host: api.example.com\r\n"
         b"User-Agent: curl/8.0\r\n"
-        b"Accept: application/json/r\n"
+        b"Accept: application/json\r\n"
         b"Authorization: Bearer tok_123\r\n"
         b"\r\n" 
     ),
@@ -90,7 +90,7 @@ EDGE_CASES = {
 
     # Byte nulo en mitad del valor de una cabecera.
     "05_null_byte_in_header.http": (
-        b"GET /HTTP/1.1\r\n"
+        b"GET / HTTP/1.1\r\n"
         b"Host: evil.com\x00.good.com\r\n"
         b"\r\n"
     ),
@@ -125,7 +125,7 @@ EDGE_CASES = {
     ),
 
     # \xff y \xfe son bytes que NO son ASCII ni UTF-8 válidos
-    "10_invalid_uf8.http": (
+    "10_invalid_utf8.http": (
         b"GET /\xff\xfe HTTP/1.1\r\n"
         b"Host: example.com\r\n"
         b"\r\n"
@@ -136,7 +136,7 @@ EDGE_CASES = {
     # .encode() convierte cada string f"..." en bytesm y b"".join(...) los pega todos.
 
     "11_too_many_headers.http": (
-        b"GET /HTTP/1.1\r\n"
+        b"GET / HTTP/1.1\r\n"
         + b"".join(f"X-Header-{i}: val{i}\r\n".encode() for i in range(70))
         + b"\r\n"
     ),
@@ -159,3 +159,4 @@ for name, data in EDGE_CASES.items():
 
 # Mensaje final de confiramción indicando cuántos archivos se han generado
 print(f"Generados {len(VALID_CASES)} casos en valid/ y {len(EDGE_CASES)} en edge_cases/.")
+
