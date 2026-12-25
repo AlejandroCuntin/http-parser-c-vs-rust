@@ -24,21 +24,52 @@ Solo necesita saber qué estructuras hay y qué funciones puede llamar. La imple
 #define HTTTP_ERR_TO_LARGE -4
 #define HTTP_ERR_NOMEM -5
 
+
+
+
+
+/*
+    Creamos el struct de una cabecera, como por ejemplo Host: example.com
+    Una petición tiene muchas cabeceras (hasta 64). Si el nombre y el valor fueran dos arrays separados
+    tendriamos que acordarnos de que va con que. Con el struct cada cabecera es una unidad
+*/
+
 typedef struct {
     char *name;
     char *value;
 } http_header_t;
 
+
+/*
+    la petición completa parseada:
+    Es el resultado del parser. La función recibe bytes crudos y rellena este struct con el contenido ya organizado
+*/
+
 typedef struct {
-    http_header_t *headers;
-    size_t header_count;
-    size_t bytes_count;
-    char *method;
-    char *path;
-    char *version;
+    http_header_t *headers; /* Array de cabeceras*/
+    size_t header_count; /* cuántas hay*/
+    /* Un puntero no sabe cuántos elementos hay detrás. Sin el  contador, no podría recorrer el array ni liberarlo*/
+    size_t bytes_count; /* cuántos bytes de la entrada se usaron*/
+    char *method; /* "GET" por ejemplo*/
+    char *path; /* "/api/users, es el camino"*/
+    char *version; /* HTTP/1.1 */
 } http_request_t;
 
+
+
+/* 
+    Le pasamos la dirección del primer byte de la entrada,  cuantos bytes tiene buf y dirección donde escribri el resultado
+    Devuelve 0 = éxito o negativo = error.
+    Es nuestro sustituto del Result de Rust
+
+*/
 int http_parse_request(const uint8_t *buf, size_t len, http_request_t *out);
+
+/*
+    Libera cada malloc del árbol de arriba, No devuelve nada. Es responsabilidad de quien llama.
+    Es el trabaho que en Rust hace `Drop` automáticamente al salir del ámbito
+
+*/
 void http_request_free(http_request_t *req);
 
 #endif /* HTTP_PARSER_H*/
