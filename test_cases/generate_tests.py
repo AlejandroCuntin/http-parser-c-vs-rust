@@ -123,4 +123,39 @@ EDGE_CASES = {
         b": valor_sin_nombre\r\n"
         b"\r\n"
     ),
+
+    # \xff y \xfe son bytes que NO son ASCII ni UTF-8 válidos
+    "10_invalid_uf8.http": (
+        b"GET /\xff\xfe HTTP/1.1\r\n"
+        b"Host: example.com\r\n"
+        b"\r\n"
+    ),
+
+    # Generamos 70 cabeceras en bucle (X-Header-0 .. X-Header-69) para superar
+    # el límite de 64 cabeceras definido en docs/SPEC.md
+    # .encode() convierte cada string f"..." en bytesm y b"".join(...) los pega todos.
+
+    "11_too_many_headers.http": (
+        b"GET /HTTP/1.1\r\n"
+        + b"".join(f"X-Header-{i}: val{i}\r\n".encode() for i in range(70))
+        + b"\r\n"
+    ),
+
+    # b"A" * 5000 repite la letra 'A' 5000 veces -> supera el límite de 2048 bytes
+    # de ruta y pone a prueba posibles buffer overflows en C.
+    "12_huge_path.http": (
+        b"GET /" + b"A" * 5000 + b" HTTP/1.1\r\n"
+        b"Host: example.com\r\n"
+        b"\r\n"
+    ),
 }
+
+# Recorremos cada diccionario (.items() nos da pares (nombre_archivo, bytes)) y escribimos los bytes exactos en disco con .write_bytes(), sin alterar \r\n. 
+for name, data in VALID_CASES.items():
+    (VALID_DIR / name).write_bytes(data)
+
+for name, data in EDGE_CASES.items():
+    (EDGE_DIR / name).write_bytes(data)
+
+# Mensaje final de confiramción indicando cuántos archivos se han generado
+print(f"Generados {len(VALID_CASES)} casos en valid/ y {len(EDGE_CASES)} en edge_cases/.")
