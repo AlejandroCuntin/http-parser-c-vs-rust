@@ -60,3 +60,33 @@ VALID_CASES = {
         b"\r\n"
     ),
 }
+
+# Diccionario de casos LÍMITE / ATAQUES
+# Tanto el parser en C como el de Rust deben rechazar todos estos archivos
+
+EDGE_CASES = {
+    #Buffer vacío ( 0 bytes): prueba que no se lee fuera de rango cuando len == 0
+    "01_empty.http": b"", #Basicamente no tiene nada por eso ""
+
+    # Petición cortada sin el terminador final \r\n\r\n.
+    "02_truncated_no_crlf.http": (
+        b"GET /api/users HTTP/1.1\r\n"
+        b"Host: example.com"
+    ),
+
+    # Solo saltos de línea Unix sin retorno de carro \r inválido en HTTP/1.1.
+    "03_only_lf.http": (
+        b"GET / HTTP/1.1\n"
+        b"Host: example.com\n\n"
+    ),
+
+    #\x00 mete un byte nulo real en mitad de la ruta (Null-byte injection).
+    # En C, funciones como strlen() o strstr() se paran en \x00; queremos ver si C cae,
+    "04_null_byte_in_path.http": (
+        b"GET /admin\x00/public HTTP/1.1\r\n"
+        b"Host: example.com\r\n"
+        b"\r\n"
+    ),
+
+    
+}
