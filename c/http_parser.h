@@ -25,9 +25,6 @@ Solo necesita saber qué estructuras hay y qué funciones puede llamar. La imple
 #define HTTP_ERR_NOMEM -5
 
 
-
-
-
 /*
     Creamos el struct de una cabecera, como por ejemplo Host: example.com
     Una petición tiene muchas cabeceras (hasta 64). Si el nombre y el valor fueran dos arrays separados
@@ -73,3 +70,4 @@ int http_parse_request(const uint8_t *buf, size_t len, http_request_t *out);
 void http_request_free(http_request_t *req);
 
 #endif /* HTTP_PARSER_H*/
+
