@@ -21,7 +21,7 @@ Solo necesita saber qué estructuras hay y qué funciones puede llamar. La imple
 #define HTTP_ERR_INVALID_ARG -1
 #define HTTP_ERR_INCOMPLETE -2
 #define HTTP_ERR_BAD_REQUEST -3
-#define HTTTP_ERR_TO_LARGE -4
+#define HTTTP_ERR_TOO_LARGE -4
 #define HTTP_ERR_NOMEM -5
 
 
@@ -46,7 +46,7 @@ typedef struct {
     http_header_t *headers; /* Array de cabeceras*/
     size_t header_count; /* cuántas hay*/
     /* Un puntero no sabe cuántos elementos hay detrás. Sin el  contador, no podría recorrer el array ni liberarlo*/
-    size_t bytes_count; /* cuántos bytes de la entrada se usaron*/
+    size_t bytes_consumed; /* cuántos bytes de la entrada se usaron*/
     char *method; /* "GET" por ejemplo*/
     char *path; /* "/api/users, es el camino"*/
     char *version; /* HTTP/1.1 */
